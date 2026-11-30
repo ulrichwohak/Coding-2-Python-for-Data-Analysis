@@ -3,6 +3,9 @@
 This 72-minute live-coding lecture follows the SHARE health case. Students move from
 observed proportions and a linear probability model to logit, odds ratios, marginal
 effects, probability evaluation, calibration, thresholds, confusion matrices, and ROC AUC.
+Two hypothetical profiles illustrate why the linear model can predict outside 0–1.
+Students first fit logit on all observations, then refit on the training rows to
+evaluate predictions on held-out observations.
 
 ## Materials
 

@@ -1216,12 +1216,89 @@ def lecture16() -> list:
         ),
         md(
             """
-            The LPM coefficient is a change in probability units, but the model can predict
-            outside zero and one and assumes constant marginal effects. Logit constrains
-            predictions to the probability scale.
+            Does staying within 0 and 1 in this sample guarantee that every prediction
+            is a valid probability? Try two hypothetical profiles that differ only in BMI.
             """
         ),
-        md("## 3. Separate fitting from evaluation"),
+        code(
+            """
+            example = pd.DataFrame(
+                {
+                    "smoking": 1, "ever_smoked": 1, "female": 0, "age": 55,
+                    "income10": 5, "eduyears": 8, "bmi": [30, 65], "exerc": 0,
+                }
+            )
+            example["lpm_prediction"] = lpm.predict(example)
+            example[["bmi", "lpm_prediction"]].round(3)
+            """
+        ),
+        md(
+            """
+            **Discuss:** What is wrong with the prediction at a BMI of 65 if we read it
+            as a probability? How does 65 compare with the maximum BMI in our data?
+            """
+        ),
+        md(
+            """
+            BMI 65 is beyond the observed range. The linear probability model applies
+            the same change in predicted probability for each additional BMI point. It
+            keeps extending that line beyond the data, even below zero.
+
+            ## 3. Fit logit on the full sample
+
+            Keep the same outcome and predictors. Logit puts the model's linear score
+            through an S-shaped function so it returns a probability between 0 and 1.
+            We start with all observations to learn what the model estimates.
+            """
+        ),
+        code(
+            """
+            formula = "stayshealthy ~ smoking + ever_smoked + female + age + income10 + eduyears + bmi + exerc"
+            logit_full = smf.logit(formula, data=share).fit(disp=False)
+            logit_full.summary()
+            """
+        ),
+        code(
+            """
+            example["logit_probability"] = logit_full.predict(example)
+            example[["bmi", "lpm_prediction", "logit_probability"]].round(3)
+            """
+        ),
+        md(
+            """
+            Both logit predictions are valid probabilities. That does not establish
+            that the prediction at BMI 65 is reliable: the model has not seen a BMI
+            that high.
+            """
+        ),
+        code(
+            """
+            intervals = logit_full.conf_int()
+            odds_ratios = pd.DataFrame(
+                {"odds_ratio": np.exp(logit_full.params), "ci_low": np.exp(intervals[0]), "ci_high": np.exp(intervals[1])}
+            )
+            odds_ratios.loc[["smoking", "ever_smoked", "female", "age", "eduyears"]].round(3)
+            """
+        ),
+        code(
+            """
+            marginal_effects = logit_full.get_margeff(at="overall").summary_frame()
+            marginal_effects.head(8).round(4)
+            """
+        ),
+        md(
+            """
+            ## 4. Set aside data for evaluation
+
+            The full-sample fit used every outcome to estimate the coefficients. To
+            check how well the model predicts outcomes it did not see during fitting,
+            fit the same formula on 75% of the rows. Predict for the other 25%, then
+            compare those predictions with the observed outcomes.
+
+            `stratify` keeps the share of people who stayed healthy roughly the same
+            in the two sets. Keep the formula fixed; only the rows used to fit it change.
+            """
+        ),
         code(
             """
             train, test = train_test_split(
@@ -1230,32 +1307,12 @@ def lecture16() -> list:
             train.shape, test.shape
             """
         ),
-        code(
-            """
-            formula = "stayshealthy ~ smoking + ever_smoked + female + age + income10 + eduyears + bmi + exerc"
-            logit = smf.logit(formula, data=train).fit(disp=False)
-            logit.summary()
-            """
-        ),
-        code(
-            """
-            odds_ratios = pd.DataFrame(
-                {"odds_ratio": np.exp(logit.params), "ci_low": np.exp(logit.conf_int()[0]), "ci_high": np.exp(logit.conf_int()[1])}
-            )
-            odds_ratios.loc[["smoking", "ever_smoked", "female", "age", "eduyears"]].round(3)
-            """
-        ),
-        code(
-            """
-            marginal_effects = logit.get_margeff(at="overall").summary_frame()
-            marginal_effects.head(8).round(4)
-            """
-        ),
-        md("## 4. Evaluate probabilities before choosing a threshold"),
+        code("logit_train = smf.logit(formula, data=train).fit(disp=False)"),
+        md("## 5. Evaluate probabilities before choosing a threshold"),
         code(
             """
             test = test.copy()
-            test["probability"] = logit.predict(test)
+            test["probability"] = logit_train.predict(test)
             probability_metrics = pd.Series(
                 {
                     "Brier score": brier_score_loss(test["stayshealthy"], test["probability"]),
@@ -1279,7 +1336,7 @@ def lecture16() -> list:
             plt.show()
             """
         ),
-        md("## 5. Classification requires a decision threshold"),
+        md("## 6. Classification requires a decision threshold"),
         code(
             """
             threshold = 0.5
