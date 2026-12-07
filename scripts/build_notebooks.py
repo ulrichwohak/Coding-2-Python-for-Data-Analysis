@@ -614,7 +614,7 @@ def lecture13() -> list:
             for by each model. On this common sample, adding predictors cannot lower
             ordinary R-squared. Adjusted R-squared also accounts for the number of
             predictors and can fall. Neither measures performance on new hotels;
-            out-of-sample evaluation arrives in Lecture 17. Check the observation row
+            Lecture 18 includes a companion notebook on out-of-sample evaluation. Check the observation row
             before attributing a coefficient change to the added controls.
             """
         ),
@@ -1368,10 +1368,245 @@ def airbnb_setup_cells() -> list:
 
 
 def lecture17() -> list:
+    return [
+        md(
+            """
+            # Lecture 17: Multinomial Logit
+
+            **Question.** How do the predicted probabilities of different smoking statuses
+            vary with years of education?
+
+            We use the same SHARE teaching extract as in Lecture 16. Each row represents
+            one participant and contains baseline characteristics such as smoking status,
+            smoking history and years of education. The outcome today is smoking status.
+
+            In Lecture 16, binary logit gave us probabilities for two outcomes. We now
+            model three categories without imposing a ranking. This is multinomial logit.
+            Ordered logit is a separate model for outcomes with a natural order, such as
+            *dissatisfied*, *neutral* and *satisfied*.
+
+            [SHARE case and variable definitions](https://gabors-data-analysis.com/datasets/share-health/)
+            """
+        ),
+        md(
+            """
+            ## 1. Define the outcome and inspect the sample
+
+            `smoking` records current smoking. The survey item behind `ever_smoked` asks
+            about having smoked daily for at least one year. Check both flags together
+            before combining them.
+
+            [SHARE Wave 4 questionnaire](https://share-eric.eu/fileadmin/user_upload/Questionnaires/Q-Wave_4/w4_en_capi_main-Generic.pdf#page=49)
+            """
+        ),
+        code(
+            """
+            import matplotlib.pyplot as plt
+            import numpy as np
+            import pandas as pd
+            import statsmodels.api as sm
+
+            share = pd.read_csv("../../data/raw/share_health_course.csv")
+            pd.crosstab(share["smoking"], share["ever_smoked"], margins=True)
+            """
+        ),
+        md(
+            """
+            We assign everyone who reports current smoking to **Current smoking**. This rule
+            also assigns the 22 rows with `smoking = 1` and `ever_smoked = 0`. Among the
+            remaining participants, the history flag distinguishes **Past smoking only**
+            from **No recorded smoking history**. Both labels refer to the daily-smoking
+            history item.
+            """
+        ),
+        code(
+            """
+            status_labels = {
+                0: "No recorded smoking history",
+                1: "Past smoking only",
+                2: "Current smoking",
+            }
+            share["smoking_status"] = np.select(
+                [share["smoking"].eq(1), share["ever_smoked"].eq(1)],
+                [2, 1],
+                default=0,
+            )
+            counts = share["smoking_status"].value_counts().sort_index().rename(index=status_labels)
+            pd.DataFrame({"Participants": counts, "Percent": 100 * counts / len(share)}).round(1)
+            """
+        ),
+        md(
+            r"""
+            ## 2. Compare each outcome with a reference outcome
+
+            Let $x$ be years of education and let $p_0$, $p_1$ and $p_2$ be the
+            probabilities of the three outcomes. We use **No recorded smoking history**
+            as the reference. The model estimates two scores.
+
+            $$
+            \log\!\left(\frac{p_1(x)}{p_0(x)}\right) = \alpha_1 + \beta_1 x = z_1(x),
+            \qquad
+            \log\!\left(\frac{p_2(x)}{p_0(x)}\right) = \alpha_2 + \beta_2 x = z_2(x).
+            $$
+
+            Exponentiating gives $p_1 = e^{z_1}p_0$ and $p_2 = e^{z_2}p_0$. Since
+            $p_0+p_1+p_2=1$, the common denominator is $D = 1+e^{z_1}+e^{z_2}$.
+
+            $$
+            (p_0, p_1, p_2) = \left(\frac{1}{D},\frac{e^{z_1}}{D},\frac{e^{z_2}}{D}\right).
+            $$
+
+            For example, scores $z_1=\log 2$ and $z_2=\log 3$ give weights 1, 2 and 3.
+            Divide each by their sum to get probabilities $1/6$, $2/6$ and $3/6$.
+
+            **Connect to last week.** With two categories, there is one score and
+            the second category's probability is $e^z/(1+e^z)$, the logistic function.
+            """
+        ),
+        code(
+            """
+            X = sm.add_constant(share[["eduyears"]])
+            result = sm.MNLogit(share["smoking_status"], X).fit(disp=False)
+            coefficients = result.params.set_axis(
+                [status_labels[1], status_labels[2]], axis="columns"
+            )
+            coefficients.round(4)
+            """
+        ),
+        md(
+            """
+            ## 3. Interpret a coefficient
+
+            Read the education coefficient in the **Current smoking** equation as the
+            difference in the log of the probability ratio for one additional year of
+            education. Exponentiating it gives the factor by which the probability of
+            current smoking relative to the probability of no recorded history changes.
+            """
+        ),
+        code(
+            """
+            education_coefficients = coefficients.loc["eduyears"]
+            pd.DataFrame(
+                {
+                    "Change in log probability ratio": education_coefficients,
+                    "Multiplier on probability ratio": np.exp(education_coefficients),
+                }
+            ).round(4)
+            """
+        ),
+        md(
+            """
+            The current-smoking coefficient is about −0.031. One additional year of
+            education is associated with a factor of about 0.970 on the probability ratio
+            for current smoking versus no recorded history, or about a 3.0% lower ratio.
+            To interpret changes in the probabilities themselves, evaluate the fitted model.
+            """
+        ),
+        md(
+            """
+            ## 4. Plot the fitted category probabilities
+
+            Start with a few education levels. Every row gives three probabilities that
+            sum to 100%. The curves show fitted associations within the teaching sample.
+            """
+        ),
+        code(
+            """
+            profiles = pd.DataFrame({"eduyears": [8, 12, 13, 16]})
+            probabilities = result.predict(sm.add_constant(profiles)).rename(columns=status_labels)
+            probabilities.index = pd.Index(profiles["eduyears"], name="Years of education")
+            probabilities.mul(100).assign(Total=100 * probabilities.sum(axis=1)).round(2)
+            """
+        ),
+        code(
+            """
+            education_min, education_max = share["eduyears"].quantile([0.05, 0.95])
+            education_grid = pd.DataFrame(
+                {"eduyears": np.linspace(education_min, education_max, 100)}
+            )
+            fitted_probabilities = result.predict(sm.add_constant(education_grid))
+            """
+        ),
+        code(
+            """
+            fig, ax = plt.subplots(figsize=(8, 4.2), layout="constrained")
+            for category, color, linestyle in zip(
+                status_labels, ["#0072B2", "#009E73", "#D55E00"], ["-", "--", "-."]
+            ):
+                ax.plot(
+                    education_grid["eduyears"], fitted_probabilities[category],
+                    color=color, linestyle=linestyle, linewidth=2, label=status_labels[category],
+                )
+            ax.set(
+                title="Fitted smoking-status probabilities by education",
+                xlabel="Years of education (5th to 95th sample percentile)",
+                ylabel="Fitted probability",
+                ylim=(0, 0.65),
+            )
+            ax.yaxis.set_major_formatter("{x:.0%}")
+            ax.legend(frameon=False, loc="upper left")
+            plt.show()
+            """
+        ),
+        md(
+            """
+            ## 5. Express changes in percentage points
+
+            **One-year difference.** Compare the fitted probabilities at 12 and 13 years
+            of education. Subtract the two rows and multiply by 100.
+            """
+        ),
+        code(
+            """
+            one_year_difference = 100 * (probabilities.loc[13] - probabilities.loc[12])
+            one_year_difference.rename("Change from 12 to 13 years (percentage points)").round(3)
+            """
+        ),
+        md(
+            """
+            **Marginal effects.** The slope of each curve depends on where we evaluate it.
+            `overall` calculates each participant’s slope at their own education level and
+            then averages. `mean` calculates the slope once at the sample mean education.
+            Multiply by 100 to express both in percentage points per year of education.
+            """
+        ),
+        code(
+            """
+            average_effects = result.get_margeff(at="overall").margeff[0]
+            effects_at_mean = result.get_margeff(at="mean").margeff[0]
+            effects = 100 * pd.DataFrame(
+                {"Average marginal effect": average_effects, "Marginal effect at mean": effects_at_mean},
+                index=list(status_labels.values()),
+            )
+            effects.loc["Sum"] = effects.sum()
+            effects.round(3)
+            """
+        ),
+        md(
+            """
+            The average marginal effect for **Current smoking** is approximately −0.59
+            percentage points per year of education. Each column sums to zero because
+            the total probability is always one. The one-year difference uses two fitted
+            probability values. The marginal effect is the local slope of the curve.
+
+            ### Check your interpretation
+
+            1. What is the reference outcome for the education coefficient in the current-smoking equation?
+            2. Why can the probability of the reference outcome change with education even though its score is fixed at zero?
+            3. Which result answers how much the fitted probability of current smoking differs between 12 and 13 years of education?
+
+            After live coding, use [the reconstruction worksheet](../../prompts/session06-multinomial-logit-reconstruction.md)
+            to audit the outcome coding and interpretation.
+            """
+        ),
+    ]
+
+
+def validation_resampling() -> list:
     cells = [
         md(
             """
-            # Lecture 17: Validation and Resampling
+            # Validation and Resampling
 
             **Case:** How accurately can listing features predict an Airbnb price in
             Hackney?
@@ -1516,8 +1751,9 @@ def lecture17() -> list:
                 plausible training samples. The untouched holdout answers a different
                 question: how did the selected workflow perform on data it never influenced?
 
-                Continue to Lecture 18, where regularization is tuned within the same
-                training data and evaluated on the same untouched holdout definition.
+                Continue to the Lecture 18 regularization notebook, where regularization
+                is tuned within the same training data and evaluated on the same
+                untouched holdout definition.
 
                 ### Optional extension
 
@@ -2055,7 +2291,7 @@ def lecture20() -> list:
             Correlated features can substitute for one another, and impurity-based
             importance can favor variables offering many possible split points.
 
-            ## Session 6 reconstruction handoff
+            ## Regression-tree reconstruction
 
             Open `prompts/session06-tree-reconstruction.md`. Audit the generated split
             logic, stopping criteria, validation design, metric, feature-importance claims,
@@ -2087,7 +2323,8 @@ NOTEBOOKS = {
     "lectures/lecture14-categorical-variables-interactions/categorical_variables_interactions.ipynb": lecture14,
     "lectures/lecture15-diagnostics-transformations/diagnostics_transformations.ipynb": lecture15,
     "lectures/lecture16-logistic-regression/logistic_regression.ipynb": lecture16,
-    "lectures/lecture17-validation-resampling/validation_resampling.ipynb": lecture17,
+    "lectures/lecture17-multinomial-logit/multinomial_logit.ipynb": lecture17,
+    "lectures/lecture18-regularization-pipelines/validation_resampling.ipynb": validation_resampling,
     "lectures/lecture18-regularization-pipelines/regularization_pipelines.ipynb": lecture18,
     "lectures/lecture19-unsupervised-learning/unsupervised_learning.ipynb": lecture19,
     "lectures/lecture20-regression-tree/regression_tree.ipynb": lecture20,

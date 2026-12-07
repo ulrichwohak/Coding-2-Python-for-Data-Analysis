@@ -10,9 +10,9 @@ still to be confirmed.
 
 Coding 2 continues from the first course in the programming sequence and develops applied
 statistical-learning workflows in Python. The course moves from regression to probability
-models, honest validation, regularization, unsupervised learning, and regression trees.
-Students learn to connect an analytic question to code, evidence, model limitations, and a
-reproducible decision process.
+models, including binary and multinomial logit. The materials also cover honest validation,
+regularization, unsupervised learning, and regression trees. Students learn to connect an
+analytic question to code, evidence, model limitations, and a reproducible decision process.
 
 The central classroom method is **human-first live coding**. Students build each notebook
 with the instructor before an LLM is introduced. At the end of each scheduled meeting, the
@@ -286,17 +286,20 @@ not from the parent course repository. Do not add the nested repository as a sub
 
 ## Six-session structure
 
-The lecture folders contain nine topic units taught across six scheduled class meetings.
-Folder numbers do not identify separate meeting dates. The plan below shows the
-intended grouping. See the [dated session plan](schedule/session_plan.md) for lecture links
-and homework information.
+The lecture folders contain nine topic units, and the course meets six times. The first
+four entries show the original plan. The last two record the 30 November topic and the
+plan for the final meeting. See the [dated session plan](schedule/session_plan.md) for
+lecture links and homework information.
 
 1. Course introduction and simple linear regression using the European hotels case.
 2. Continue multiple regression, categorical variables, interactions, diagnostics, and transformations using the same case.
 3. Logistic regression, probability evaluation, and classification using SHARE health data.
 4. Validation, pipelines, Ridge, and LASSO using Airbnb listings in Hackney.
-5. PCA and clustering using the World Management Survey.
-6. Regression trees and course synthesis using used-car prices.
+5. Binary logistic regression using SHARE health data.
+6. Multinomial logit using SHARE health data, course synthesis, and exam preparation.
+
+The [PCA and clustering](lectures/lecture19-unsupervised-learning/) and
+[regression tree](lectures/lecture20-regression-tree/) notebooks are additional materials.
 
 Each 100-minute meeting combines live coding, individual LLM reconstruction, and discussion
 of the comparison. Pacing depends on progress through the lectures. Optional notebook

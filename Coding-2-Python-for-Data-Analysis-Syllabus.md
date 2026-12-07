@@ -166,10 +166,11 @@ and comparable tools.
 
 ## Course contents and schedule
 
-The six scheduled meetings cover nine connected topics stored in numbered lecture folders.
-Folder numbers do not identify separate meeting dates: one meeting can cover several
-topics, and a topic may continue into a later meeting. There is one debugging homework per
-session, for six in total. Assignment releases identify the repository and submission arrangements.
+The numbered lecture folders contain nine connected topics. One meeting can cover several
+topics, and a topic may continue into a later meeting. Sessions 1–4 below show the original
+plan. Session 5 records the topic covered, and Session 6 shows the plan for 7 December.
+There is one debugging homework per session, for six in total. Assignment releases identify
+the repository and submission arrangements.
 
 ### Session 1 — 2 November · Introduction and simple linear regression
 
@@ -211,33 +212,36 @@ session, for six in total. Assignment releases identify the repository and submi
 - Holdout validation, cross-validation, uncertainty across folds, and model complexity
   using Airbnb listings in Hackney.
 - Preprocessing pipelines, scaling, encoding, Ridge and Lasso regression, and data leakage.
-- Materials: `lectures/lecture17-validation-resampling/` and
+- Materials: `validation_resampling.ipynb` and `regularization_pipelines.ipynb` in
   `lectures/lecture18-regularization-pipelines/`.
 - Reconstruction audit: look for data leakage, inconsistent splits, preprocessing outside
   the pipeline, and misuse of the final test set.
 - Homework: one debugging assignment on the session material.
 
-### Session 5 — 30 November · Unsupervised learning
+### Session 5 — 30 November · Binary logistic regression
 
-- Standardization, principal component analysis, k-means clustering, and silhouette
-  scores using World Management Survey data.
-- Building useful cluster summaries without using an outcome label during fitting.
-- Materials: `lectures/lecture19-unsupervised-learning/`.
-- Reconstruction audit: check scaling, PCA interpretation, cluster selection, and whether
-  outcomes were improperly used while fitting clusters.
+- Binary outcomes, logistic regression, and interpretation of fitted probabilities using
+  SHARE health data.
+- Materials: `lectures/lecture16-logistic-regression/`.
 - Homework: one debugging assignment on the session material.
 
-### Session 6 — 7 December · Regression trees and synthesis
+### Session 6 — 7 December · Multinomial logit and synthesis
 
-- Regression-tree structure, tuning depth and leaf size, and honest test-set evaluation
-  using used-car price data.
-- Feature importance, model visualization, interpretability, and comparison with linear
-  models.
+- Outcomes with more than two categories, the reference outcome, and fitted category
+  probabilities using SHARE health data.
 - Course synthesis and final-exam preparation.
-- Materials: `lectures/lecture20-regression-tree/`.
-- Reconstruction audit: compare tuning logic, final evaluation, feature importance, and
-  claims about interpretation.
+- Materials: `lectures/lecture17-multinomial-logit/`.
+- Reconstruction audit: verify the outcome categories, interpret comparisons with the
+  reference outcome, and check that the fitted probabilities sum to one.
 - Homework: one debugging assignment on the session material.
+
+### Additional topic materials
+
+- [Unsupervised learning](lectures/lecture19-unsupervised-learning/) covers standardization,
+  principal component analysis, k-means, and cluster interpretation using World Management
+  Survey data.
+- [Regression trees](lectures/lecture20-regression-tree/) covers tree structure, tuning,
+  test-set evaluation, and feature importance using used-car price data.
 
 ## Course materials and reproducibility
 

@@ -25,7 +25,7 @@ the repository root. No path-search setup code is needed.
 | --- | ---: | --- | --- |
 | `hotels_course.csv` | 821 | Simple and multiple regression, categorical variables, interactions, diagnostics | [hotels-europe price](https://osf.io/p6tyr/) and [features](https://osf.io/utwjs/) |
 | `hotels_vienna_preparation.csv` | 418 | Data inspection and sample preparation before multiple regression | Same hotels-europe price and feature files |
-| `share_health_course.csv` | 3,109 | Linear probability model, logit, probability evaluation, classification | [share-health](https://osf.io/3ze58/) |
+| `share_health_course.csv` | 3,109 | Linear probability model, binary and multinomial logit, probability evaluation, classification | [share-health](https://osf.io/3ze58/) |
 | `airbnb_hackney_course.csv` | 3,000 | Validation, pipelines, Ridge, and LASSO | [Airbnb London](https://osf.io/7n96w/) |
 | `wms_course.csv` | 2,000 | Management index, PCA, and k-means | [World Management Survey](https://osf.io/uzpce/) |
 | `used_cars_course.csv` | 477 | Linear benchmark, regression trees, tuning, and pruning | [used-cars](https://osf.io/7gvz9/) |
