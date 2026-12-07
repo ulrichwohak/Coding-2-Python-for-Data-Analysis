@@ -19,8 +19,8 @@ cannot identify the intended destination or dataset. Make analytical choices you
 | Categorical variables and interactions | `lectures/lecture14-categorical-variables-interactions/` | `hotels_course.csv` |
 | Diagnostics and transformations | `lectures/lecture15-diagnostics-transformations/` | `hotels_course.csv` |
 | Logistic regression and classification | `lectures/lecture16-logistic-regression/` | `share_health_course.csv` |
-| Validation and resampling | `lectures/lecture17-validation-resampling/` | `airbnb_hackney_course.csv` |
-| Regularization and pipelines | `lectures/lecture18-regularization-pipelines/` | `airbnb_hackney_course.csv` |
+| Multinomial logit | `lectures/lecture17-multinomial-logit/` | `share_health_course.csv` |
+| Validation, resampling, regularization, and pipelines | `lectures/lecture18-regularization-pipelines/` | `airbnb_hackney_course.csv` |
 | PCA and clustering | `lectures/lecture19-unsupervised-learning/` | `wms_course.csv` |
 | Regression trees | `lectures/lecture20-regression-tree/` | `used_cars_course.csv` |
 

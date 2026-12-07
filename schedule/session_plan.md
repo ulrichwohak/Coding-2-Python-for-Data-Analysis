@@ -4,8 +4,8 @@ Coding 2 meets on Mondays from **15:40 to 17:20**, from **2 November to 7 Decemb
 There are six scheduled 100-minute meetings. The room remains to be confirmed.
 
 Sessions are class meetings. Lecture folders 12–20 contain nine topic units: one meeting can
-cover several topics, and a topic may continue into a later meeting. The grouping below is a
-teaching plan that can adapt to class progress.
+cover several topics, and a topic may continue into a later meeting. Sessions 1–4 show the
+original plan. Session 5 records the topic covered, and Session 6 shows the plan for 7 December.
 
 ## Schedule
 
@@ -14,9 +14,14 @@ teaching plan that can adapt to class progress.
 | 1 | 2 Nov 2026 | [Course introduction](../lectures/lecture00-intro/) and [simple linear regression](../lectures/lecture12-simple-linear-regression/) using Vienna hotel prices | [Regression](../prompts/session01-regression-reconstruction.md) | One homework: [simple linear regression](https://github.com/ulrichwohak/coding2-debug-12-simple-linear-regression) |
 | 2 | 9 Nov 2026 | Continue [multiple-regression workflow](../lectures/lecture13-multiple-regression-workflow/), then [categorical variables and interactions](../lectures/lecture14-categorical-variables-interactions/) and [diagnostics and transformations](../lectures/lecture15-diagnostics-transformations/) using hotel prices | [Specification and diagnostics](../prompts/session02-specification-diagnostics-reconstruction.md) | One homework; repository announced with its release |
 | 3 | 16 Nov 2026 | [Logistic regression](../lectures/lecture16-logistic-regression/) using SHARE health data | [Binary outcomes](../prompts/session03-binary-outcomes-reconstruction.md) | One homework on the session material |
-| 4 | 23 Nov 2026 | [Validation and resampling](../lectures/lecture17-validation-resampling/) and [regularization and pipelines](../lectures/lecture18-regularization-pipelines/) using Airbnb listings in Hackney | [Validation and regularization](../prompts/session04-validation-regularization-reconstruction.md) | One homework on the session material |
-| 5 | 30 Nov 2026 | [Unsupervised learning](../lectures/lecture19-unsupervised-learning/) using World Management Survey data | [Unsupervised learning](../prompts/session05-unsupervised-reconstruction.md) | One homework on the session material |
-| 6 | 7 Dec 2026 | [Regression trees](../lectures/lecture20-regression-tree/) using used-car prices, course synthesis, and exam preparation | [Trees](../prompts/session06-tree-reconstruction.md) | One homework on the session material |
+| 4 | 23 Nov 2026 | [Validation and resampling](../lectures/lecture18-regularization-pipelines/validation_resampling.ipynb) and [regularization and pipelines](../lectures/lecture18-regularization-pipelines/) using Airbnb listings in Hackney | [Validation and regularization](../prompts/session04-validation-regularization-reconstruction.md) | One homework on the session material |
+| 5 | 30 Nov 2026 | [Binary logistic regression](../lectures/lecture16-logistic-regression/) using SHARE health data | [Binary outcomes](../prompts/session03-binary-outcomes-reconstruction.md) | One homework on the session material |
+| 6 | 7 Dec 2026 | [Multinomial logit](../lectures/lecture17-multinomial-logit/) using SHARE health data, course synthesis, and exam preparation | [Multinomial logit](../prompts/session06-multinomial-logit-reconstruction.md) | One homework on the session material |
+
+## Additional topic materials
+
+- [Unsupervised learning](../lectures/lecture19-unsupervised-learning/) using World Management Survey data, with its [reconstruction worksheet](../prompts/session05-unsupervised-reconstruction.md).
+- [Regression trees](../lectures/lecture20-regression-tree/) using used-car prices, with its [reconstruction worksheet](../prompts/session06-tree-reconstruction.md).
 
 ## Assessment
 

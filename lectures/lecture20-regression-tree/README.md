@@ -1,6 +1,6 @@
 # Lecture 20: Regression Trees
 
-This 70-minute live-coding lecture follows Gábor's used-car CART case. Students read a
+This topic notebook follows Gábor's used-car CART case. Students read a
 shallow tree, compare it with a linear age model, expose overfitting, tune complexity by
 cross-validation, evaluate on untouched data, and qualify feature-importance claims.
 

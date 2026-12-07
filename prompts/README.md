@@ -1,6 +1,6 @@
 # Human-First Reconstruction Exercises
 
-These six worksheets are used only after the class has completed the corresponding
+Use these worksheets after the class has completed the corresponding
 analysis by hand. Students first describe the workflow in their own words, then develop
 their own prompt individually, inspect the resulting LLM reconstruction, and compare it
 with the completed notebooks. The class discusses differences across the responses.
